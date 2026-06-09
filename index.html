@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Признание | Арсений ❤️ Кира | От J с душой</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(ellipse at 20% 30%, #0f0c29, #302b63, #24243e);
+            font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+            color: #f3eefc;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Звёздное небо (декор) */
+        .star-field {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background-color: rgba(255, 245, 210, 0.7);
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(255, 220, 150, 0.6);
+            animation: twinkle 3s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Шапка */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: radial-gradient(circle at 50% 0%, rgba(255, 120, 160, 0.15), transparent 70%);
+            border-radius: 0 0 60px 60px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 5.6rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFB7C5, #FFD6E0, #E0C3FF);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 15px rgba(255, 100, 150, 0.3);
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .hero .sub {
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            font-weight: 300;
+            background: rgba(255, 255, 240, 0.15);
+            display: inline-block;
+            padding: 0.3rem 1.5rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Табы */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 30px 0 40px;
+        }
+
+        .tab-btn {
+            background: rgba(30, 20, 50, 0.55);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 200, 220, 0.25);
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #f0eaff;
+            font-family: inherit;
+        }
+
+        .tab-btn:hover {
+            background: #ff6f91;
+            border-color: #ffbfd5;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px -8px rgba(255, 80, 120, 0.4);
+            color: white;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(105deg, #ff7b9c, #ff4d6d);
+            border-color: #fff0f3;
+            color: white;
+            box-shadow: 0 8px 18px rgba(255, 70, 100, 0.5);
+        }
+
+        /* Контентные панели */
+        .content-pane {
+            display: none;
+            animation: fadeSlideUp 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+            background: rgba(15, 12, 35, 0.45);
+            backdrop-filter: blur(8px);
+            border-radius: 48px;
+            padding: 40px 32px;
+            margin: 20px 0 60px;
+            border: 1px solid rgba(255, 220, 240, 0.2);
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.4);
+        }
+
+        .content-pane.active-pane {
+            display: block;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Карточки и сетки */
+        .grid-2cols,
+        .grid-3cols {
+            display: grid;
+            gap: 28px;
+            margin-top: 20px;
+        }
+
+        .grid-2cols {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .grid-3cols {
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+
+        .romantic-card {
+            background: linear-gradient(145deg, rgba(255, 255, 245, 0.05), rgba(200, 170, 250, 0.05));
+            border-radius: 32px;
+            padding: 28px 20px;
+            text-align: center;
+            transition: 0.25s ease;
+            border-bottom: 2px solid #ff90aa;
+        }
+
+        .romantic-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 120, 150, 0.1);
+            border-color: #ffb7cc;
+        }
+
+        .icon-big {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #FFD6E8, #FFB7C5);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.75rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #ffcfdf;
+        }
+
+        p {
+            color: #e2d9ff;
+            line-height: 1.5;
+        }
+
+        /* Блок "О тебе" с фото */
+        .about-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-text {
+            flex: 2;
+            min-width: 240px;
+        }
+
+        .photo-circle {
+            flex: 1;
+            min-width: 240px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .avatar-frame {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff99b4, #d474f0);
+            padding: 5px;
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .avatar-frame-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #2a1b42;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .placeholder-avatar {
+            font-size: 5rem;
+            background: radial-gradient(circle at 30% 20%, #ffafc0, #b77eff);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 300;
+        }
+
+        .future-quote {
+            text-align: center;
+            max-width: 700px;
+            margin: 20px auto;
+            font-size: 1.2rem;
+            font-style: italic;
+            border-left: 3px solid #ff7b9c;
+            padding-left: 24px;
+        }
+
+        .btn-subtle {
+            display: inline-block;
+            margin-top: 28px;
+            background: linear-gradient(95deg, #ff7b9c, #ff4d6d);
+            padding: 14px 32px;
+            border-radius: 60px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: 0.2s;
+            border: none;
+            cursor: default;
+            box-shadow: 0 6px 14px rgba(255, 70, 100, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px 30px;
+            color: #b9adff;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 200, 220, 0.2);
+            margin-top: 30px;
+        }
+
+        /* КНОПКА АВТОРА (как в исходном коде) */
+        .author-button {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            border-radius: 60px;
+            background: #1e1a3e;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffdfe6;
+            font-weight: 500;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            font-family: inherit;
+        }
+
+        .author-button:hover {
+            transform: scale(1.05);
+            background: #ff6f91;
+            border-color: #fff0f5;
+            color: white;
+            box-shadow: 0 10px 26px rgba(255, 80, 120, 0.5);
+        }
+
+        .year {
+            font-weight: 800;
+            background: #ffb7c5;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* Модальное окно (пожелание от автора) */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.2s, opacity 0.25s ease;
+        }
+
+        .popup-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .popup-message {
+            background: linear-gradient(145deg, #2a235a, #1b133f);
+            padding: 36px 32px;
+            border-radius: 48px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid rgba(255, 200, 220, 0.5);
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 100, 150, 0.3);
+            transform: scale(0.95);
+            transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+        }
+
+        .popup-overlay.active .popup-message {
+            transform: scale(1);
+        }
+
+        .popup-message p {
+            margin: 16px 0;
+            font-size: 1.1rem;
+            color: #fff0f5;
+        }
+
+        .popup-message strong {
+            color: #ff9ebb;
+            text-shadow: 0 0 6px #ff4d6d;
+        }
+
+        .close-popup-btn {
+            margin-top: 28px;
+            padding: 12px 32px;
+            background: #ff7b9c;
+            border: none;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .close-popup-btn:hover {
+            background: #ff4d6d;
+            transform: scale(1.02);
+        }
+
+        @media (max-width: 760px) {
+            .content-pane {
+                padding: 28px 18px;
+            }
+
+            .avatar-frame {
+                width: 200px;
+                height: 200px;
+            }
+
+            .tab-btn {
+                padding: 8px 20px;
+                font-size: 0.85rem;
+            }
+
+            .author-button {
+                padding: 8px 18px;
+                right: 16px;
+                bottom: 16px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="star-field" id="starsContainer"></div>
+
+    <div class="container">
+        <div class="hero">
+            <h1>От Арсения</h1>
+            <div class="sub">для Киры ✧ нежность без границ</div>
+        </div>
+
+        <!-- Табы -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="about">✨ О тебе</button>
+            <button class="tab-btn" data-tab="moments">🌸 Моменты, что трогают</button>
+            <button class="tab-btn" data-tab="reasons">💗 Почему ты особенная</button>
+            <button class="tab-btn" data-tab="future">🌙 Хочу узнать больше</button>
+        </div>
+
+        <!-- Панель 1: О тебе -->
+        <div id="about" class="content-pane active-pane">
+            <div class="about-layout">
+                <div class="about-text">
+                    <h2>Ты — та самая загадка, которую хочется разгадывать</h2>
+                    <p style="margin-bottom: 1rem;">Кира... В этом имени столько света, будто в нём спрятана весенняя
+                        мелодия.
+                        Мы только начинаем нашу историю, но каждая наша беседа оставляет после себя тёплый след.
+                        Мне интересно абсолютно всё: какой фильм заставил тебя плакать, о чём ты мечтаешь в тишине,
+                        чем пахнет твоё утро. Ты умеешь быть настоящей — и это дороже бриллиантов.</p>
+                    <p>Я хочу запоминать твои привычки, смотреть на мир твоими глазами, узнавать, что вдохновляет тебя.
+                        Без спешки, но с огромным интересом. Пусть это признание будет первым лепестком нашего общего
+                        сада.</p>
+                </div>
+                <div class="photo-circle">
+                    <div class="avatar-frame">
+                        <div class="avatar-frame-inner">
+                            <div class="placeholder-avatar">✨🌙</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Панель 2: Моменты, которые цепляют -->
+        <div id="moments" class="content-pane">
+            <h2 style="text-align: center;">♡ Детали, что задели за живое</h2>
+            <div class="grid-3cols">
+                <div class="romantic-card">
+                    <div class="icon-big">💬✨</div>
+                    <h3>Твой смех в диалогах</h3>
+                    <p>Даже сквозь экран я чувствую, как ты искренне смеёшься. Это мгновенно поднимает настроение,
+                        словно солнечный луч пробивает облака.</p>
+                </div>
+                <div class="romantic-card">
+                    <div class="icon-big">🎨🌟</div>
+                    <h3>Твоя увлечённость</h3>
+                    <p>Когда ты рассказываешь о том, что любишь — твои глаза загораются. Эта страстность к жизни
+                        подкупает и манит узнать больше.</p>
+                </div>
+                <div class="romantic-card">
+                    <div class="icon-big">👀💫</div>
+                    <h3>Внимание к деталям</h3>
+                    <p>Ты замечаешь то, что ускользает от других. Твоя наблюдательность делает тебя глубокой личностью,
+                        с которой никогда не бывает скучно.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 32px;">
+                <div
+                    style="display: inline-block; background: rgba(255,215,225,0.15); border-radius: 60px; padding: 10px 24px;">
+                    ❤️ каждый твой жест остаётся в памяти
+                </div>
+            </div>
+        </div>
+
+        <!-- Панель 3: Почему ты интересна -->
+        <div id="reasons" class="content-pane">
+            <h2 style="text-align: center;">🌹 В тебе магия, которую сложно описать словами</h2>
+            <div class="grid-2cols">
+                <div class="romantic-card">
+                    <div class="icon-big">🌷</div>
+                    <h3>Искренность без фальши</h3>
+                    <p>Ты не играешь роли — это чувствуется в каждой фразе. В мире масок твоя прямота как глоток свежего
+                        воздуха.</p>
+                </div>
+                <div class="romantic-card">
+                    <div class="icon-big">🕊️</div>
+                    <h3>Лёгкость, которая заражает</h3>
+                    <p>С тобой будто исчезает напряжение. Твоя энергия создаёт вокруг уютную, тёплую атмосферу.</p>
+                </div>
+                <div class="romantic-card">
+                    <div class="icon-big">🔮</div>
+                    <h3>Глубокий ум</h3>
+                    <p>Ты способна рассуждать о вещах, которые выходят за рамки обыденности. Твой интеллект — магнит.
+                    </p>
+                </div>
+                <div class="romantic-card">
+                    <div class="icon-big">💌</div>
+                    <h3>Твоя доброта</h3>
+                    <p>Не показная, а настоящая. Ты поддерживаешь и понимаешь. Рядом с тобой хочется становиться лучше.
+                    </p>
+                </div>
+                <div class="romantic-card">
+                    <div class="icon-big">🍃</div>
+                    <h3>Твой вкус и стиль</h3>
+                    <p>Ты красива и в мелочах: в выборе музыки, слов, даже в молчании. В тебе есть эстетика.</p>
+                </div>
+                <div class="romantic-card">
+                    <div class="icon-big">🌙</div>
+                    <h3>Твоя тайна</h3>
+                    <p>Ты не до конца разгадана, и это интригует. Каждый раз ты открываешься с новой, неожиданной
+                        стороны.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Панель 4: Хочу узнать больше -->
+        <div id="future" class="content-pane">
+            <h2 style="text-align: center;">🌠 Дальше — только интереснее</h2>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="future-quote">
+                    «Я не тороплю события, но чувствую, что каждый новый день с тобой —
+                    как страница из любимой книги, которую хочется читать снова и снова.
+                    Позволь узнать ту самую Киру, о которой ещё никто не слышал: её мечты, страхи и самые тёплые
+                    воспоминания.»
+                </div>
+                <div class="avatar-frame" style="width: 220px; height: 220px; margin-top: 24px;">
+                    <div class="avatar-frame-inner">
+                        <div class="placeholder-avatar" style="background: radial-gradient(#b980f0, #ffb0c3);">📖💕
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 30px; text-align: center;">
+                    <p style="margin-bottom: 16px;">Пусть наше общение будет неторопливым путешествием, где каждый шаг —
+                        открытие.</p>
+                    <span class="btn-subtle" style="cursor: default;">✨ Открытость и честность ✨</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Кнопка автора (как в исходном коде: "2026 Послание от автора") -->
+    <div class="author-button" id="authorButton">
+        <span class="year">2026</span>
+        <span class="message">Послание от автора</span>
+    </div>
+
+    <!-- Модальное окно с отсылкой / пожеланием от автора -->
+    <div id="popupOverlay" class="popup-overlay">
+        <div class="popup-message">
+            <p>✨ <strong>От создателя сайта — J</strong> ✨</p>
+            <p>«Я, автор J, дарю Арсению 100 рублей и торжественно объявляю: <strong>ТЫ ВЫИГРАЛ!</strong>»</p>
+            <p>Совет вам, да любовь! <br> Пусть искренность и тепло всегда живут в ваших сердцах. ❤️</p>
+            <p style="font-size: 0.95rem; opacity: 0.9;">(от автора сайта с самыми добрыми пожеланиями)</p>
+            <button class="close-popup-btn" id="closePopupBtn">Закрыть</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>с любовью и трепетом — Арсений | создано как искреннее признание</p>
+        <p style="margin-top: 8px; opacity: 0.7;">✧ 2026 ✧ для Киры, с надеждой на светлое</p>
+    </footer>
+
+    <script>
+        // 1. Генерация звёздного фона (чисто декоративно)
+        function createStars() {
+            const starsContainer = document.getElementById('starsContainer');
+            if (!starsContainer) return;
+            const starCount = 200;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                const size = Math.random() * 3.5 + 1.5;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDuration = (Math.random() * 4 + 2) + 's';
+                star.style.animationDelay = (Math.random() * 5) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // 2. Логика вкладок (без лишних фишек)
+        function initTabs() {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const panes = document.querySelectorAll('.content-pane');
+            function activateTab(tabId) {
+                panes.forEach(pane => pane.classList.remove('active-pane'));
+                const targetPane = document.getElementById(tabId);
+                if (targetPane) targetPane.classList.add('active-pane');
+                tabs.forEach(btn => {
+                    const btnTab = btn.getAttribute('data-tab');
+                    if (btnTab === tabId) btn.classList.add('active');
+                    else btn.classList.remove('active');
+                });
+            }
+            tabs.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const tabId = btn.getAttribute('data-tab');
+                    if (tabId) {
+                        activateTab(tabId);
+                        const activePane = document.getElementById(tabId);
+                        if (activePane) activePane.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        }
+
+        // 3. Анимация появления карточек при скролле
+        function initScrollReveal() {
+            const elements = document.querySelectorAll('.romantic-card, .about-layout, .future-quote');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -20px 0px' });
+            elements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(24px)';
+                el.style.transition = 'opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.7s ease';
+                observer.observe(el);
+            });
+        }
+
+        // 4. Модальное окно — авторские пожелания (отсылка из оригинала)
+        function initAuthorPopup() {
+            const authorBtn = document.getElementById('authorButton');
+            const popup = document.getElementById('popupOverlay');
+            const closeBtn = document.getElementById('closePopupBtn');
+
+            function openPopup() {
+                if (popup) {
+                    popup.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+            function closePopup() {
+                if (popup) {
+                    popup.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            }
+            if (authorBtn) authorBtn.addEventListener('click', openPopup);
+            if (closeBtn) closeBtn.addEventListener('click', closePopup);
+            if (popup) {
+                popup.addEventListener('click', (e) => {
+                    if (e.target === popup) closePopup();
+                });
+            }
+        }
+
+        // Запуск всех инициализаций (без лишних модалок, но авторская кнопка с посланием работает)
+        document.addEventListener('DOMContentLoaded', () => {
+            createStars();
+            initTabs();
+            initScrollReveal();
+            initAuthorPopup();   // Добавлено фирменное «Послание от автора» как в исходном коде!
+        });
+    </script>
+</body>
+
+</html>
+```
